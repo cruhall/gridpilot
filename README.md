@@ -1,5 +1,7 @@
 # GridPilot
 
+[![tests](https://github.com/cruhall/gridpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/cruhall/gridpilot/actions/workflows/ci.yml)
+
 **Decision support for people who run fleets of home batteries.**
 
 A home battery left on its default settings stores spare solar and empties it into the evening. That ignores prices. On a dynamic tariff, the same battery can charge at 6p overnight and cover the 16:00–19:00 peak at 38p. Across a fleet, the gap between "default" and "planned" is worth real money to the households. An ops team also has to spot the sites that have quietly broken, and decide whether to take part in grid flexibility events.
