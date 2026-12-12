@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GridPilot · battery fleet ops</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/chart.umd.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span>GridPilot</div>
+  <div class="meta"><input type="date" id="date"> <span id="now"></span></div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <div class="card wide">
+      <h2>Today's plan</h2>
+      <p class="sub">Import price against what the whole fleet's batteries are told to do. Bars above zero discharge, below zero charge.</p>
+      <canvas id="fleetChart" height="110"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Fix these first</h2>
+      <p class="sub">Ranked by expected £/day lost if nobody acts.</p>
+      <ol id="alerts" class="alerts"></ol>
+    </div>
+
+    <div class="card">
+      <h2>Ask the copilot</h2>
+      <p class="sub" id="mode"></p>
+      <div id="chat" class="chat"></div>
+      <form id="ask"><input id="q" placeholder="What should I fix first?" autocomplete="off"><button>Ask</button></form>
+      <div class="chips">
+        <button data-q="What should I fix first?">Fix first?</button>
+        <button data-q="Can we do a flex event at 5pm for 300p?">Flex at 5pm</button>
+        <button data-q="How is the fleet doing today?">Fleet today</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Price a flex event</h2>
+      <p class="sub">Re-optimises every healthy site with the event price and shows what you give up.</p>
+      <form id="flex" class="flex">
+        <label>From <select id="fs"></select></label>
+        <label>To <select id="fe"></select></label>
+        <label>Pays <input id="fp" type="number" value="300" min="1"> p/kWh</label>
+        <button>Price it</button>
+      </form>
+      <div id="flexOut"></div>
+    </div>
+
+    <div class="card wide">
+      <h2>Sites</h2>
+      <div class="tablewrap"><table id="sites"><thead><tr>
+        <th>Site</th><th>Region</th><th>Battery</th><th>Solar</th><th>Default £</th><th>Optimised £</th><th>Uplift £</th><th></th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="card wide" id="siteCard" hidden>
+      <h2 id="siteTitle"></h2>
+      <p class="sub" id="siteSub"></p>
+      <canvas id="siteChart" height="110"></canvas>
+    </div>
+  </section>
+</main>
+<footer>Synthetic fleet and Agile-shaped tariff, deterministic per date. <a href="/docs">API docs</a></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
